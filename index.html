@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Enhancer Filter UI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body { background-color: #0f172a; color: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    
+    .container { background: #1e293b; border-radius: 16px; padding: 25px; width: 100%; max-width: 650px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); text-align: center; }
+    h2 { color: #38bdf8; margin-bottom: 8px; }
+    p.subtitle { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+
+    .upload-box { border: 2px dashed #38bdf8; border-radius: 12px; padding: 30px; cursor: pointer; transition: 0.3s; background: #0f172a; margin-bottom: 20px; }
+    .upload-box:hover { background: #1a2436; border-color: #818cf8; }
+    input[type="file"] { display: none; }
+
+    .video-wrapper { position: relative; width: 100%; display: none; margin-top: 15px; border-radius: 8px; overflow: hidden; background: #000; }
+    video { width: 100%; display: block; filter: contrast(110%) brightness(105%) saturate(105%); }
+
+    .controls { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+    button { background: #0284c7; color: white; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+    button:hover { background: #0369a1; }
+    button.reset { background: #475569; }
+    button.reset:hover { background: #334155; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Video Quality Enhancer Filter</h2>
+    <p class="subtitle">ভিডিও আপলোড করে শার্পনেস ও কনট্রাস্ট ফিল্টার ব্যবহার করুন</p>
+
+    <!-- Upload Box -->
+    <div class="upload-box" onclick="document.getElementById('videoInput').click()">
+      <p id="uploadText">এখানে ক্লিক করে যেকোনো ভিডিও আপলোড করুন</p>
+    </div>
+    <input type="file" id="videoInput" accept="video/*">
+
+    <!-- Video Preview -->
+    <div class="video-wrapper" id="videoWrapper">
+      <video id="videoPlayer" controls></video>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button onclick="applyHDMode()">HD Enhancement Filter (ON/OFF)</button>
+      <button class="reset" onclick="resetVideo()">রিফ্রেশ</button>
+    </div>
+  </div>
+
+  <script>
+    const videoInput = document.getElementById('videoInput');
+    const videoPlayer = document.getElementById('videoPlayer');
+    const videoWrapper = document.getElementById('videoWrapper');
+    const uploadText = document.getElementById('uploadText');
+
+    let isEnhanced = true;
+
+    videoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        uploadText.innerText = `সিলেক্ট করা হয়েছে: ${file.name}`;
+        const videoURL = URL.createObjectURL(file);
+        videoPlayer.src = videoURL;
+        videoWrapper.style.display = 'block';
+      }
+    });
+
+    function applyHDMode() {
+      if (isEnhanced) {
+        // ফিল্টার বন্ধ করা
+        videoPlayer.style.filter = 'none';
+        isEnhanced = false;
+        alert('Visual Enhancement OFF');
+      } else {
+        // শার্পনেস ও লাইট ফিল্টার চালু করা
+        videoPlayer.style.filter = 'contrast(115%) brightness(105%) saturate(110%)';
+        isEnhanced = true;
+        alert('Visual Enhancement ON');
+      }
+    }
+
+    function resetVideo() {
+      videoInput.value = '';
+      videoPlayer.src = '';
+      videoWrapper.style.display = 'none';
+      uploadText.innerText = 'এখানে ক্লিক করে যেকোনো ভিডিও আপলোড করুন';
+    }
+  </script>
+
+</body>
+</html>
